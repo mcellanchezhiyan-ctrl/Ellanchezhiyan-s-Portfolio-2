@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ellanchezhiyan M C — AI &amp; Data Science Engineer</title>
+  <meta name="description" content="Portfolio of Ellanchezhiyan M C — Artificial Intelligence &amp; Data Science Undergraduate building data analytics dashboards, local AI assistants, grounded RAG systems, computer-vision prototypes, and web platforms.">
+  <meta name="author" content="Ellanchezhiyan M C">
+  <meta name="theme-color" content="#04060A">
+
+  <!-- Open Graph / Social Previews (LinkedIn, WhatsApp) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ellanchezhiyan M C — AI &amp; Data Science Engineer">
+  <meta property="og:description" content="Building intelligent systems for real-world problems. Data Analytics, Applied AI (LLMs &amp; RAG), Computer Vision, and Web Platforms.">
+  <meta property="og:site_name" content="Ellanchezhiyan M C // Workshop Console">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ellanchezhiyan M C — AI &amp; Data Science Engineer">
+  <meta name="twitter:description" content="Building intelligent systems for real-world problems. Data Analytics, Applied AI (LLMs &amp; RAG), Computer Vision, and Web Platforms.">
+
+  <!-- Inline Geometric Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2304060A'/%3E%3Crect x='14' y='8' width='36' height='48' fill='none' stroke='%23F59E0B' stroke-width='2'/%3E%3Cline x1='14' y1='42' x2='50' y2='42' stroke='%2338BDF8' stroke-width='2'/%3E%3Cline x1='32' y1='18' x2='32' y2='36' stroke='%23FFE4B5' stroke-width='2.5'/%3E%3C/svg%3E">
+
+  <!-- Typography: Rajdhani (Display), Space Grotesk (Body), JetBrains Mono (Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@600;700&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Pre-paint check: skip dark standby overlay if already awake this session -->
+  <script>
+    (function () {
+      try {
+        if (sessionStorage.getItem('workshopAwake') === '1') {
+          document.documentElement.classList.add('workshop-awake');
+        } else {
+          document.documentElement.classList.add('workshop-sleeping');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('workshop-awake');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Subtle Architectural Texture Layers -->
+  <div class="workshop-grain" aria-hidden="true"></div>
+  <div class="workshop-scanlines" aria-hidden="true"></div>
+
+  <!-- Workshop Audio Track (plays once per trigger, never loops) -->
+  <audio id="workshop-riff" src="assets/workshop-riff.mp3" preload="auto"></audio>
+
+  <!-- Accessibility Skip Link -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- =====================================================================
+       SCENE 1: CLAP-TO-WAKE-UP COMMAND DECK OVERLAY
+       Translucent #020305 scrim revealing faint ghost desk, monitor frames,
+       and unlit vertical back-wall armor slots before wake-up.
+       ===================================================================== -->
+  <div id="power-overlay" class="power-overlay" role="dialog" aria-modal="true" aria-label="Workshop power-up trigger">
+    <div class="power-overlay-inner">
+      <p class="power-kicker">MALIBU WORKSHOP // STANDBY</p>
+      <button type="button" id="power-up-btn" class="power-trigger-btn">
+        [ CLICK TO ENTER ]
+      </button>
+      <div class="power-mic-row">
+        <button type="button" id="enable-mic-btn" class="power-mic-btn" aria-pressed="false">
+          [ ENABLE MIC ]
+        </button>
+        <span id="mic-status" class="power-mic-status">AUDIO: RIFF ARMED ON CLAP</span>
+      </div>
+      <p class="power-sub-hint">Click to enter silently, or enable mic and clap to fire the workshop riff.</p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FIXED MINIMAL HUD HEADER (height: 60px)
+       ===================================================================== -->
+  <header class="hud-header" id="hud-header">
+    <div class="hud-header-inner">
+      <a href="#hero" class="brand-lockup" aria-label="Ellanchezhiyan M C — Home">
+        <span class="brand-name">ELLANCHEZHIYAN M C</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-tag">AI &amp; DS</span>
+      </a>
+
+      <nav class="hud-nav" aria-label="Primary navigation">
+        <a href="#hero" class="nav-link" data-nav="hero">CONSOLE</a>
+        <a href="#projects" class="nav-link" data-nav="projects">HALL OF ARMOR</a>
+        <a href="#skills" class="nav-link" data-nav="skills">LAB</a>
+        <a href="#logs" class="nav-link" data-nav="logs">LOGS</a>
+        <a href="#contact" class="nav-link" data-nav="contact">COMMS</a>
+        <a href="./Ellanchezhiyan_MC_Resume_Formal.pdf" class="nav-resume-btn" download="Ellanchezhiyan_MC_Resume_Formal.pdf">RESUME.PDF</a>
+      </nav>
+
+      <div class="hud-audio-controls" role="group" aria-label="Workshop audio controls">
+        <button type="button" id="audio-toggle-btn" class="hud-audio-btn" aria-pressed="false">[ PLAY ]</button>
+        <button type="button" id="audio-replay-btn" class="hud-audio-btn hud-audio-replay">[ ↻ ONCE AGAIN ]</button>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Toggle navigation menu">
+        <span class="menu-bars" aria-hidden="true"></span>
+        <span class="menu-label">MENU</span>
+      </button>
+    </div>
+
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <a href="#hero" class="mobile-nav-link" data-mobile-nav><span>01</span> CONSOLE</a>
+      <a href="#projects" class="mobile-nav-link" data-mobile-nav><span>02</span> HALL OF ARMOR</a>
+      <a href="#skills" class="mobile-nav-link" data-mobile-nav><span>03</span> LAB</a>
+      <a href="#logs" class="mobile-nav-link" data-mobile-nav><span>04</span> LOGS</a>
+      <a href="#contact" class="mobile-nav-link" data-mobile-nav><span>05</span> COMMS</a>
+      <a href="./Ellanchezhiyan_MC_Resume_Formal.pdf" class="mobile-nav-resume" download="Ellanchezhiyan_MC_Resume_Formal.pdf">RESUME.PDF</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="workshop-main">
+    <!-- ===================================================================
+         SCENE 2: THE HERO — "THE CURVED COMMAND CONSOLE" (100vh)
+         Warm amber upward wall alcoves behind + cool ice-blue curved desk
+         monitors in front + converging floor LED runner dots.
+         =================================================================== -->
+    <section id="hero" class="scene hero-scene" aria-label="Malibu Workshop Command Console">
+      <!-- Background Layer 1: Far Back Wall Recessed Armor Alcoves (Warm Amber Upward Spotlights) -->
+      <div class="bg-armor-wall" aria-hidden="true">
+        <div class="bg-alcove" data-alcove="1">
+          <span class="alcove-lamp-top"></span>
+          <span class="alcove-wash"></span>
+          <span class="alcove-code">MK-01</span>
+          <span class="alcove-lamp-bot"></span>
+        </div>
+        <div class="bg-alcove" data-alcove="2">
+          <span class="alcove-lamp-top"></span>
+          <span class="alcove-wash"></span>
+          <span class="alcove-code">MK-02</span>
+          <span class="alcove-lamp-bot"></span>
+        </div>
+        <div class="bg-alcove" data-alcove="3">
+          <span class="alcove-lamp-top"></span>
+          <span class="alcove-wash"></span>
+          <span class="alcove-code">MK-03</span>
+          <span class="alcove-lamp-bot"></span>
+        </div>
+        <div class="bg-alcove" data-alcove="4">
+          <span class="alcove-lamp-top"></span>
+          <span class="alcove-wash"></span>
+          <span class="alcove-code">MK-04</span>
+          <span class="alcove-lamp-bot"></span>
+        </div>
+        <div class="bg-alcove" data-alcove="5">
+          <span class="alcove-lamp-top"></span>
+          <span class="alcove-wash"></span>
+          <span class="alcove-code">MK-05</span>
+          <span class="alcove-lamp-bot"></span>
+        </div>
+        <div class="bg-alcove" data-alcove="6">
+          <span class="alcove-lamp-top"></span>
+          <span class="alcove-wash"></span>
+          <span class="alcove-code">MK-06</span>
+          <span class="alcove-lamp-bot"></span>
+        </div>
+      </div>
+
+      <!-- Background Layer 2: Perspective Workshop Floor, Curved Desk Horizon & Ice-Blue LED Runner Dots -->
+      <div class="bg-floor-stage" aria-hidden="true">
+        <svg class="floor-perspective-svg" viewBox="0 0 1600 420" preserveAspectRatio="none">
+          <!-- Faint perspective room guide lines -->
+          <g stroke="rgba(56,189,248,0.10)" stroke-width="1" fill="none">
+            <line x1="0" y1="300" x2="800" y2="20" />
+            <line x1="220" y1="420" x2="800" y2="20" />
+            <line x1="520" y1="420" x2="800" y2="20" />
+            <line x1="1080" y1="420" x2="800" y2="20" />
+            <line x1="1380" y1="420" x2="800" y2="20" />
+            <line x1="1600" y1="300" x2="800" y2="20" />
+          </g>
+          <!-- Warm wall floor reflection horizon line -->
+          <line x1="0" y1="20" x2="1600" y2="20" stroke="rgba(245,158,11,0.22)" stroke-width="1" />
+          <!-- Curved desk edge arc -->
+          <path d="M 60 220 Q 800 325 1540 220" fill="none" stroke="rgba(56,189,248,0.24)" stroke-width="1.2" />
+          <path d="M 160 250 Q 800 342 1440 250" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+          <!-- Cool blue diagonal floor LED runner dots converging toward center -->
+          <g class="floor-dots-group" fill="#38BDF8">
+            <!-- Left outer runner -->
+            <circle cx="90" cy="390" r="2.8" opacity="0.85" />
+            <circle cx="195" cy="336" r="2.4" opacity="0.72" />
+            <circle cx="290" cy="288" r="2.0" opacity="0.6" />
+            <circle cx="378" cy="242" r="1.7" opacity="0.48" />
+            <circle cx="460" cy="200" r="1.5" opacity="0.38" />
+            <circle cx="536" cy="160" r="1.2" opacity="0.28" />
+            <!-- Left inner runner -->
+            <circle cx="360" cy="396" r="2.4" opacity="0.7" />
+            <circle cx="430" cy="338" r="2.0" opacity="0.58" />
+            <circle cx="496" cy="286" r="1.7" opacity="0.46" />
+            <circle cx="556" cy="238" r="1.4" opacity="0.35" />
+            <circle cx="612" cy="194" r="1.2" opacity="0.25" />
+            <!-- Right inner runner -->
+            <circle cx="1240" cy="396" r="2.4" opacity="0.7" />
+            <circle cx="1170" cy="338" r="2.0" opacity="0.58" />
+            <circle cx="1104" cy="286" r="1.7" opacity="0.46" />
+            <circle cx="1044" cy="238" r="1.4" opacity="0.35" />
+            <circle cx="988" cy="194" r="1.2" opacity="0.25" />
+            <!-- Right outer runner -->
+            <circle cx="1510" cy="390" r="2.8" opacity="0.85" />
+            <circle cx="1405" cy="336" r="2.4" opacity="0.72" />
+            <circle cx="1310" cy="288" r="2.0" opacity="0.6" />
+            <circle cx="1222" cy="242" r="1.7" opacity="0.48" />
+            <circle cx="1140" cy="200" r="1.5" opacity="0.38" />
+            <circle cx="1064" cy="160" r="1.2" opacity="0.28" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Foreground Layer: Panoramic Three-Panel Curved Command Console -->
+      <div class="console-container">
+        <div class="console-top-strip" aria-hidden="true">
+          <span class="console-meta-item">DECK // MALIBU-02</span>
+          <span class="console-top-rule"></span>
+          <span class="console-meta-item">MONITORS: 03 ACTIVE</span>
+          <span class="console-top-rule console-rule-short"></span>
+          <span class="console-meta-item console-amber">WALL BAYS: 06 LIT</span>
+        </div>
+
+        <div class="curved-console-grid">
+          <!-- LEFT MONITOR PANEL -->
+          <aside class="monitor-panel monitor-left" aria-label="Candidate telemetry and quick links">
+            <div class="monitor-chrome">
+              <span class="monitor-id">MON-01 // STATUS</span>
+              <span class="monitor-live">LIVE</span>
+            </div>
+
+            <div class="monitor-status-pill">
+              <span class="status-bullet" aria-hidden="true">●</span>
+              <span>AVAILABLE FOR INTERNSHIPS &amp; PLACEMENTS</span>
+            </div>
+
+            <dl class="monitor-spec-list">
+              <div class="mspec-row">
+                <dt>LOCATION</dt>
+                <dd>POLLACHI, TN</dd>
+              </div>
+              <div class="mspec-row">
+                <dt>DEGREE</dt>
+                <dd>B.TECH AI &amp; DS — 2029</dd>
+              </div>
+              <div class="mspec-row">
+                <dt>COLLEGE</dt>
+                <dd>V.S.B. CET, TAMIL NADU</dd>
+              </div>
+              <div class="mspec-row">
+                <dt>FOCUS</dt>
+                <dd>DATA ANALYTICS &amp; APPLIED AI</dd>
+              </div>
+            </dl>
+
+            <div class="monitor-quick-links">
+              <p class="monitor-sublabel">QUICK LINKS</p>
+              <div class="qlink-row">
+                <a href="https://github.com/mcellanchezhiyan-ctrl" target="_blank" rel="noopener noreferrer" class="qlink">GitHub ↗</a>
+                <a href="https://www.linkedin.com/in/ellanchezhiyan-mc-b75b14381" target="_blank" rel="noopener noreferrer" class="qlink">LinkedIn ↗</a>
+                <a href="mailto:mcellanchezhiyan@gmail.com" class="qlink">Email ↗</a>
+              </div>
+            </div>
+          </aside>
+
+          <!-- CENTER MAIN DISPLAY (LARGEST) -->
+          <div class="monitor-panel monitor-center">
+            <div class="monitor-chrome">
+              <span class="monitor-id">MON-02 // PRIMARY DISPLAY</span>
+              <span class="monitor-live monitor-cyan">SYS NOMINAL</span>
+            </div>
+
+            <div class="center-display-body">
+              <p class="hero-role-kicker">AI &amp; DATA SCIENCE ENGINEER</p>
+              <h1 class="hero-title">
+                ELLANCHEZHIYAN<br>
+                <span class="hero-title-accent">M C</span>
+              </h1>
+              <p class="hero-subhead">Building intelligent systems for real-world problems.</p>
+
+              <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">OPEN HALL OF ARMOR</a>
+                <a href="./Ellanchezhiyan_MC_Resume_Formal.pdf" class="btn btn-secondary" download="Ellanchezhiyan_MC_Resume_Formal.pdf">RESUME.PDF</a>
+                <a href="#contact" class="btn btn-ghost">COMMS</a>
+              </div>
+            </div>
+
+            <div class="center-desk-ruler" aria-hidden="true">
+              <span>10.6581° N · 77.0082° E</span>
+              <span class="ruler-ticks"></span>
+              <span>TARGET: DATA ANALYTICS INTERN</span>
+            </div>
+          </div>
+
+          <!-- RIGHT MONITOR PANEL (Compact Unboxed Dossier Readout) -->
+          <aside class="monitor-panel monitor-right" aria-label="Dossier readout">
+            <div class="monitor-chrome">
+              <span class="monitor-id">MON-03 // DOSSIER</span>
+              <span class="monitor-live">VERIFIED</span>
+            </div>
+
+            <div class="dossier-readout-open">
+              <p class="dossier-readout-copy">
+                AI &amp; Data Science undergraduate turning messy real-world datasets into clean dashboards, local AI assistants, and grounded RAG systems. Experienced with Python, Tableau, and Power BI through Deloitte and Codec Technologies.
+              </p>
+
+              <div class="dossier-mini-stats" role="list" aria-label="Key telemetry stats">
+                <div class="dstat" role="listitem">
+                  <span class="dstat-num">06</span>
+                  <span class="dstat-label">PROJECTS</span>
+                </div>
+                <div class="dstat" role="listitem">
+                  <span class="dstat-num">02</span>
+                  <span class="dstat-label">EXPERIENCES</span>
+                </div>
+                <div class="dstat" role="listitem">
+                  <span class="dstat-num">04+</span>
+                  <span class="dstat-label">CERTIFICATIONS</span>
+                </div>
+                <div class="dstat dstat-amber" role="listitem">
+                  <span class="dstat-num">91% / 93%</span>
+                  <span class="dstat-label">HSC / SSLC</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Console Horizon Bar & Scroll Cue -->
+        <div class="hero-scroll-bar">
+          <span class="mono-dim">LANG: TAMIL (NATIVE) · ENGLISH (PROFESSIONAL)</span>
+          <a href="#projects" class="scroll-cue" aria-label="Scroll to Hall of Armor">
+            <span>ENTER HALL OF ARMOR</span>
+            <span class="scroll-cue-line" aria-hidden="true"></span>
+          </a>
+          <span class="mono-dim">SCROLL // ↓</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SCENE 3: THE HALL OF ARMOR — SLIDING VERTICAL SUIT BAYS (#projects)
+         =================================================================== -->
+    <section id="projects" class="scene section-pad armor-section" aria-labelledby="projects-heading" tabindex="-1">
+      <div class="container">
+        <div class="section-header armor-header">
+          <div class="section-meta-line">
+            <span class="section-code amber-code">02 // BACK WALL ALCOVES</span>
+            <span class="section-rule rule-amber" aria-hidden="true"></span>
+            <span class="section-tag" id="bay-status-readout">BAY 01 / 06</span>
+          </div>
+
+          <div class="section-title-row">
+            <h2 id="projects-heading" class="section-title">HALL OF ARMOR</h2>
+
+            <div class="wall-controls" aria-label="Armor bay controls">
+              <button type="button" class="wall-arrow-btn" id="bay-prev-btn" aria-label="Previous armor bay">&lt; PREV BAY</button>
+              <span class="wall-hint">DRAG · SWIPE · ← →</span>
+              <button type="button" class="wall-arrow-btn" id="bay-next-btn" aria-label="Next armor bay">NEXT BAY &gt;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mark-Series Bay Selector Strip -->
+        <div class="bay-selector-wrap">
+          <div class="bay-selector" role="tablist" aria-label="Select Mark-Series armor bay">
+            <button type="button" class="bay-tab is-active" role="tab" aria-selected="true" aria-controls="bay-MK-01" id="tab-MK-01" data-bay-index="0">
+              <span class="bay-tab-code">MK-01</span>
+              <span class="bay-tab-name">NITRA</span>
+            </button>
+            <button type="button" class="bay-tab" role="tab" aria-selected="false" aria-controls="bay-MK-02" id="tab-MK-02" data-bay-index="1">
+              <span class="bay-tab-code">MK-02</span>
+              <span class="bay-tab-name">ALPHA</span>
+            </button>
+            <button type="button" class="bay-tab" role="tab" aria-selected="false" aria-controls="bay-MK-03" id="tab-MK-03" data-bay-index="2">
+              <span class="bay-tab-code">MK-03</span>
+              <span class="bay-tab-name">KnoVault</span>
+            </button>
+            <button type="button" class="bay-tab" role="tab" aria-selected="false" aria-controls="bay-MK-04" id="tab-MK-04" data-bay-index="3">
+              <span class="bay-tab-code">MK-04</span>
+              <span class="bay-tab-name">CodeTrack</span>
+            </button>
+            <button type="button" class="bay-tab" role="tab" aria-selected="false" aria-controls="bay-MK-05" id="tab-MK-05" data-bay-index="4">
+              <span class="bay-tab-code">MK-05</span>
+              <span class="bay-tab-name">Web Master</span>
+            </button>
+            <button type="button" class="bay-tab" role="tab" aria-selected="false" aria-controls="bay-MK-06" id="tab-MK-06" data-bay-index="5">
+              <span class="bay-tab-code">MK-06</span>
+              <span class="bay-tab-name">Aptiforge</span>
+            </button>
+          </div>
+          <div class="bay-rail-track" aria-hidden="true">
+            <div class="bay-rail-indicator" id="bay-rail-indicator"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Width Recessed Sliding Armor Wall Track -->
+      <div class="armor-deck-viewport" id="armor-deck-viewport" role="region" aria-roledescription="carousel" aria-label="Sliding armor bays">
+        <div class="armor-deck-track" id="armor-deck-track">
+          <!-- BAY 01: MK-01 // NITRA -->
+          <article class="suit-bay is-active" id="bay-MK-01" role="tabpanel" aria-labelledby="tab-MK-01" data-project-id="MK-01" data-bay-index="0">
+            <div class="bay-spotlight-top" aria-hidden="true"></div>
+            <div class="bay-spotlight-bottom" aria-hidden="true"></div>
+            <div class="bay-glass-card">
+              <div class="bay-head">
+                <div class="bay-id-group">
+                  <span class="bay-mark">MK-01</span>
+                  <span class="bay-cat">AI &amp; RAG</span>
+                  <span class="badge-priority">P1–P4</span>
+                </div>
+                <div class="bay-status-group">
+                  <span class="badge-amber">52/52 TESTS PASSING</span>
+                </div>
+              </div>
+
+              <div class="bay-main-grid">
+                <div class="bay-copy">
+                  <h3 class="bay-title">MK-01 // NITRA</h3>
+                  <p class="bay-subtitle">Network Incident Triage &amp; Response Assistant</p>
+                  <dl class="bay-pao">
+                    <div class="pao-item">
+                      <dt>PROBLEM</dt>
+                      <dd>Noisy, fragmented network alerts bury root-cause incidents and pressure operators into ungrounded fixes.</dd>
+                    </div>
+                    <div class="pao-item">
+                      <dt>APPROACH</dt>
+                      <dd>Normalizes, deduplicates, and correlates alerts with explainable correlation scores and P1–P4 prioritization, paired with local TF-IDF runbook retrieval and grounding validation.</dd>
+                    </div>
+                    <div class="pao-item">
+                      <dt>OUTCOME</dt>
+                      <dd>Six router symptoms condense into one P1 incident with cited recommendations when evidence exists, and escalation with observed evidence instead of invented fixes when it does not.</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div class="bay-schematic" aria-hidden="true">
+                  <div class="schematic-head"><span>ALERT CORRELATION</span><span>UNIT-01</span></div>
+                  <svg viewBox="0 0 320 176" class="schematic-svg">
+                    <g stroke="rgba(255,228,181,0.32)" stroke-width="1" fill="none">
+                      <line x1="68" y1="22" x2="146" y2="88" />
+                      <line x1="68" y1="48" x2="146" y2="88" />
+                      <line x1="68" y1="74" x2="146" y2="88" />
+                      <line x1="68" y1="100" x2="146" y2="88" />
+                      <line x1="68" y1="126" x2="146" y2="88" />
+                      <line x1="68" y1="152" x2="146" y2="88" />
+                    </g>
+                    <g font-family="JetBrains Mono, monospace" font-size="7.5" fill="#CBD5E1">
+                      <rect x="8" y="13" width="60" height="17" fill="#04060A" stroke="rgba(255,255,255,0.22)" />
+                      <text x="38" y="24" text-anchor="middle">ALT-01</text>
+                      <rect x="8" y="39" width="60" height="17" fill="#04060A" stroke="rgba(255,255,255,0.22)" />
+                      <text x="38" y="50" text-anchor="middle">ALT-02</text>
+                      <rect x="8" y="65" width="60" height="17" fill="#04060A" stroke="rgba(255,255,255,0.22)" />
+                      <text x="38" y="76" text-anchor="middle">ALT-03</text>
+                      <rect x="8" y="91" width="60" height="17" fill="#04060A" stroke="rgba(255,255,255,0.22)" />
+                      <text x="38" y="102" text-anchor="middle">ALT-04</text>
+                      <rect x="8" y="117" width="60" height="17" fill="#04060A" stroke="rgba(255,255,255,0.22)" />
+                      <text x="38" y="128" text-anchor="middle">ALT-05</text>
+                      <rect x="8" y="143" width="60" height="17" fill="#04060A" stroke="rgba(255,255,255,0.22)" />
+                      <text x="38" y="154" text-anchor="middle">ALT-06</text>
+                    </g>
+                    <rect x="146" y="58" width="66" height="60" fill="#04060A" stroke="#38BDF8" stroke-width="1.2" />
+                    <text x="179" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#38BDF8">TF-IDF</text>
+                    <text x="179" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#94A3B8">CORRELATE</text>
+                    <text x="179" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#94A3B8">+ GROUND</text>
+                    <line x1="212" y1="74" x2="242" y2="52" stroke="#F59E0B" stroke-width="1.2" />
+                    <line x1="212" y1="102" x2="242" y2="124" stroke="#38BDF8" stroke-width="1.2" />
+                    <rect x="242" y="32" width="70" height="40" fill="rgba(245,158,11,0.10)" stroke="#F59E0B" stroke-width="1.2" />
+                    <text x="277" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#FFE4B5">1× P1</text>
+                    <text x="277" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#F59E0B">INCIDENT</text>
+                    <rect x="242" y="104" width="70" height="40" fill="rgba(56,189,248,0.08)" stroke="#38BDF8" stroke-width="1" />
+                    <text x="277" y="121" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#38BDF8">CITED FIX</text>
+                    <text x="277" y="134" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.2" fill="#94A3B8">OR ESCALATE</text>
+                  </svg>
+                  <div class="schematic-foot"><span>RATIO: 6 → 1</span><span>GROUNDED</span></div>
+                </div>
+              </div>
+
+              <div class="bay-foot">
+                <ul class="stack-list" aria-label="MK-01 tech stack">
+                  <li>Python</li>
+                  <li>FastAPI</li>
+                  <li>React</li>
+                  <li>TypeScript</li>
+                  <li>scikit-learn</li>
+                </ul>
+                <a href="https://github.com/mcellanchezhiyan-ctrl" class="bay-link" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- BAY 02: MK-02 // ALPHA -->
+          <article class="suit-bay" id="bay-MK-02" role="tabpanel" aria-labelledby="tab-MK-02" data-project-id="MK-02" data-bay-index="1" aria-hidden="true">
+            <div class="bay-spotlight-top" aria-hidden="true"></div>
+            <div class="bay-spotlight-bottom" aria-hidden="true"></div>
+            <div class="bay-glass-card">
+              <div class="bay-head">
+                <div class="bay-id-group">
+                  <span class="bay-mark">MK-02</span>
+                  <span class="bay-cat">AI &amp; RAG</span>
+                </div>
+                <div class="bay-status-group">
+                  <span class="bay-date">March 2026</span>
+                </div>
+              </div>
+
+              <div class="bay-main-grid">
+                <div class="bay-copy">
+                  <h3 class="bay-title">MK-02 // ALPHA</h3>
+                  <p class="bay-subtitle">Hybrid AI Assistant</p>
+                  <dl class="bay-pao">
+                    <div class="pao-item">
+                      <dt>PROBLEM</dt>
+                      <dd>Cloud-only assistants break offline and lack tailored multi-layer handling for personal study workflows.</dd>
+                    </div>
+                    <div class="pao-item">
+                      <dt>APPROACH</dt>
+                      <dd>Hybrid AI model with multiple message processing layers, combining online LLM/NLP inference with Ollama for offline functionality.</dd>
+                    </div>
+                    <div class="pao-item">
+                      <dt>OUTCOME</dt>
+                      <dd>Deployed as a working website supporting both online and offline learning modes.</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div class="bay-schematic" aria-hidden="true">
+                  <div class="schematic-head"><span>HYBRID ROUTING</span><span>UNIT-02</span></div>
+                  <svg viewBox="0 0 320 176" class="schematic-svg">
+                    <rect x="12" y="68" width="70" height="40" fill="#04060A" stroke="rgba(255,255,255,0.28)" />
+                    <text x="47" y="91" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#F1F5F9">INPUT</text>
+                    <line x1="82" y1="88" x2="118" y2="88" stroke="#38BDF8" stroke-width="1.2" />
+                    <rect x="118" y="52" width="84" height="72" fill="#04060A" stroke="#38BDF8" stroke-width="1.2" />
+                    <text x="160" y="82" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#38BDF8">NLP</text>
+                    <text x="160" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#94A3B8">PROCESSING</text>
+                    <text x="160" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#94A3B8">LAYERS</text>
+                    <line x1="202" y1="72" x2="232" y2="48" stroke="rgba(255,228,181,0.5)" stroke-width="1.2" />
+                    <line x1="202" y1="104" x2="232" y2="128" stroke="#38BDF8" stroke-width="1.2" />
+                    <rect x="232" y="28" width="76" height="40" fill="#04060A" stroke="rgba(245,158,11,0.5)" />
+                    <text x="270" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#FFE4B5">ONLINE</text>
+                    <text x="270" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#94A3B8">LLM API</text>
+                    <rect x="232" y="108" width="76" height="40" fill="rgba(56,189,248,0.08)" stroke="#38BDF8" stroke-width="1.2" />
+                    <text x="270" y="125" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#38BDF8">OLLAMA</text>
+                    <text x="270" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#94A3B8">OFFLINE</text>
+                  </svg>
+                  <div class="schematic-foot"><span>MODE: DUAL</span><span>LOCAL READY</span></div>
+                </div>
+              </div>
+
+              <div class="bay-foot">
+                <ul class="stack-list" aria-label="MK-02 tech stack">
+                  <li>Python</li>
+                  <li>LLMs</li>
+                  <li>NLP</li>
+                  <li>Local Inference</li>
+                  <li>Ollama</li>
+                </ul>
+                <a href="https://github.com/mcellanchezhiyan-ctrl" class="bay-link" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- BAY 03: MK-03 // KnoVault -->
+          <article class="suit-bay" id="bay-MK-03" role="tabpanel" aria-labelledby="tab-MK-03" data-project-id="MK-03" data-bay-index="2" aria-hidden="true">
+            <div class="bay-spotlight-top" aria-hidden="true"></div>
+            <div class="bay-spotlight-bottom" aria-hidden="true"></div>
+            <div class="bay-glass-card">
+              <div class="bay-head">
+                <div class="bay-id-group">
+                  <span class="bay-mark">MK-03</span>
+                  <span class="bay-cat">AI &amp; RAG</span>
+                </div>
+                <div class="bay-status-group">
+                  <span class="bay-date">June 2026</span>
+                </div>
+              </div>
+
+              <div class="bay-main-grid">
+                <div class="bay-copy">
+                  <h3 class="bay-title">MK-03 // KnoVault</h3>
+                  <p class="bay-subtitle">RAG-Based Study Guide</p>
+                  <dl class="bay-pao">
+                    <div class="pao-item">
+                      <dt>PROBLEM</dt>
+                      <dd>Student notes live across fragmented PDF, PPT, DOC, and Excel files, slowing topic lookup and revision.</dd>
+                    </div>
+                    <div class="pao-item">
+                      <dt>APPROACH</dt>
+                      <dd>RAG model with a vector database storing multi-format notes via chunking to retrieve relevant passages, structured through an LLM.</dd>
+                    </div>
+                    <div class="pao-item">
+                      <dt>OUTCOME</dt>
+                      <dd>Answers user study questions with clear, formatted results drawn directly from uploaded course notes.</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div class="bay-schematic" aria-hidden="true">
+                  <div class="schematic-head"><span>VECTOR PIPELINE</span><span>UNIT-03</span></div>
+                  <svg viewBox="0 0 320 176" class="schematic-svg">
+                    <g font-family="JetBrains Mono, monospace" font-size="8" fill="#CBD5E1">
+                      <rect x="12" y="22" width="58" height="24" fill="#04060A" stroke="rgba(255,255,255,0.25)" />
+                      <text x="41" y="37" text-anchor="middle">PDF</text>
+                      <rect x="12" y="56" width="58" height="24" fill="#04060A" stroke="rgba(255,255,255,0.25)" />
+                      <text x="41" y="71" text-anchor="middle">PPT</text>
+                      <rect x="12" y="90" width="58" height="24" fill="#04060A" stroke="rgba(255,255,255,0.25)" />
+                      <text x="41" y="105" text-anchor="middle">DOC</text>
+                      <rect x="12" y="124" width="58" height="24" fill="#04060A" stroke="rgba(255,255,255,0.25)" />
+                      <text x="41" y="139" text-anchor="middle">EXCEL</text>
+                    </g>
+                    <g stroke="rgba(255,228,181,0.34)" stroke-width="1">
+                      <line x1="70" y1="34" x2="104" y2="88" />
+                      <line x1="70" y1="68" x2="104" y2="88" />
+                      <line x1="70" y1="102" x2="104" y2="88" />
+                      <line x1="70" y1="136" x2="104" y2="88" />
+                    </g>
+                    <rect x="104" y="62" width="58" height="52" fill="#04060A" stroke="rgba(255,255,255,0.3)" />
+                    <text x="133" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#F1F5F9">CHUNK</text>
+                    <text x="133" y="99" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#94A3B8">INDEX</text>
+                    <line x1="162" y1="88" x2="180" y2="88" stroke="#38BDF8" stroke-width="1.2" />
+                    <rect x="180" y="58" width="60" height="60" fill="#04060A" stroke="#38BDF8" stroke-width="1.2" />
+                    <text x="210" y="85" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#38BDF8">VECTOR</text>
+                    <text x="210" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#94A3B8">DB</text>
+                    <line x1="240" y1="88" x2="256" y2="88" stroke="#F59E0B" stroke-width="1.2" />
+                    <rect x="256" y="64" width="52" height="48" fill="rgba(245,158,11,0.1)" stroke="#F59E0B" stroke-width="1.2" />
+                    <text x="282" y="91" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#FFE4B5">LLM</text>
+                  </svg>
+                  <div class="schematic-foot"><span>INPUT: 4 FORMATS</span><span>SEMANTIC</span></div>
+                </div>
+              </div>
+
+              <div class="bay-foot">
+                <ul class="stack-list" aria-label="MK-03 tech stack">
+                  <li>Python</li>
+                  <li>LLMs</li>
+                  <li>NLP</li>
+                  <li>RAG</li>
+                  <li>Web Development</li>
+                </ul>
+                <a href="https://github.com/mcellanchezhiyan-ctrl" class="bay-link" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- BAY 04: MK-04 // CodeTrack -->
+          <article class="suit-bay" id="bay-MK-04" role="tabpanel" aria-labelledby="tab-MK-04" data-project-id="MK-04" data-bay-index="3" aria-hidden="true">
+            <div class="bay-spotlight-top" aria-hidden="true"></div>
+            <div class="bay-spotlight-bottom" aria-hidden="true"></div>
+            <div class="bay-glass-card">
+              <div class="bay-head">
+                <div class="bay-id-group">
+                  <span class="bay-mark">MK-04</span>
+                  <span class="bay-cat">ANALYTICS</span>
+                </div>
+                <div class="bay-status-group">
+                  <span class="bay-date">July 2026</span>
+                </div>
+              </div>
+
+              <div class="bay-main-grid">
+                <div class="bay-copy">
+                  <h3 class="bay-title">MK-04 // CodeTrack</h3>
+                  <p class="bay-subtitle">Analytics Dashboard for Students</p>
+                  <dl class="bay-pao">
+                    <div class="pao-item">
+                      <dt>PROBLEM</dt>
+                      <dd>Student coding activity is scattered across LeetCode and GitHub without consolidated visual progress tracking.</dd>
+                    </div>
+                    <div class="pao-item">
+                      <dt>APPROACH</dt>
+                      <dd>Integrates API keys, usernames, and profile links, then analyses performance metrics in Python.</dd>
+                    </div>
+                    <div class="pao-item">
+                      <dt>OUTCOME</dt>
+                      <dd>Produces graphical performance representations displayed inside a unified web dashboard.</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div class="bay-schematic" aria-hidden="true">
+                  <div class="schematic-head"><span>TELEMETRY SYNC</span><span>UNIT-04</span></div>
+                  <svg viewBox="0 0 320 176" class="schematic-svg">
+                    <rect x="12" y="40" width="76" height="34" fill="#04060A" stroke="rgba(255,255,255,0.28)" />
+                    <text x="50" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#F1F5F9">LEETCODE</text>
+                    <rect x="12" y="102" width="76" height="34" fill="#04060A" stroke="rgba(255,255,255,0.28)" />
+                    <text x="50" y="122" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#F1F5F9">GITHUB API</text>
+                    <line x1="88" y1="57" x2="118" y2="88" stroke="rgba(255,228,181,0.45)" stroke-width="1.2" />
+                    <line x1="88" y1="119" x2="118" y2="88" stroke="#38BDF8" stroke-width="1.2" />
+                    <rect x="118" y="62" width="66" height="52" fill="#04060A" stroke="#38BDF8" stroke-width="1.2" />
+                    <text x="151" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#38BDF8">PYTHON</text>
+                    <text x="151" y="99" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#94A3B8">ANALYSE</text>
+                    <line x1="184" y1="88" x2="202" y2="88" stroke="#38BDF8" stroke-width="1.2" />
+                    <rect x="202" y="32" width="106" height="112" fill="#04060A" stroke="rgba(255,255,255,0.26)" />
+                    <line x1="202" y1="52" x2="308" y2="52" stroke="rgba(255,255,255,0.12)" />
+                    <text x="212" y="45" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#94A3B8">METRICS</text>
+                    <rect x="216" y="104" width="12" height="28" fill="rgba(148,163,184,0.4)" />
+                    <rect x="234" y="84" width="12" height="48" fill="rgba(56,189,248,0.6)" />
+                    <rect x="252" y="94" width="12" height="38" fill="rgba(148,163,184,0.45)" />
+                    <rect x="270" y="66" width="12" height="66" fill="#38BDF8" />
+                    <rect x="288" y="76" width="12" height="56" fill="#F59E0B" />
+                  </svg>
+                  <div class="schematic-foot"><span>SOURCES: 02 API</span><span>CHARTS LIVE</span></div>
+                </div>
+              </div>
+
+              <div class="bay-foot">
+                <ul class="stack-list" aria-label="MK-04 tech stack">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                  <li>APIs</li>
+                  <li>Python</li>
+                </ul>
+                <a href="https://github.com/mcellanchezhiyan-ctrl" class="bay-link" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- BAY 05: MK-05 // Web Master -->
+          <article class="suit-bay" id="bay-MK-05" role="tabpanel" aria-labelledby="tab-MK-05" data-project-id="MK-05" data-bay-index="4" aria-hidden="true">
+            <div class="bay-spotlight-top" aria-hidden="true"></div>
+            <div class="bay-spotlight-bottom" aria-hidden="true"></div>
+            <div class="bay-glass-card">
+              <div class="bay-head">
+                <div class="bay-id-group">
+                  <span class="bay-mark">MK-05</span>
+                  <span class="bay-cat">CV &amp; WEB</span>
+                </div>
+                <div class="bay-status-group">
+                  <span class="bay-date">PROTOTYPE</span>
+                </div>
+              </div>
+
+              <div class="bay-main-grid">
+                <div class="bay-copy">
+                  <h3 class="bay-title">MK-05 // Web Master</h3>
+                  <p class="bay-subtitle">Gesture-Controlled OpenCV Game</p>
+                  <dl class="bay-pao">
+                    <div class="pao-item">
+                      <dt>PROBLEM</dt>
+                      <dd>Explore touchless, camera-driven gameplay mechanics beyond standard keyboard controls.</dd>
+                    </div>
+                    <div class="pao-item">
+                      <dt>APPROACH</dt>
+                      <dd>Spider-Man-inspired game built with OpenCV and real-time hand gesture tracking detecting the web-release sign.</dd>
+                    </div>
+                    <div class="pao-item">
+                      <dt>OUTCOME</dt>
+                      <dd>Players trigger web throws via webcam gestures to catch falling fruits and stick them to the wall.</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div class="bay-schematic" aria-hidden="true">
+                  <div class="schematic-head"><span>VISION RETICLE</span><span>UNIT-05</span></div>
+                  <svg viewBox="0 0 320 176" class="schematic-svg">
+                    <circle cx="80" cy="88" r="46" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+                    <circle cx="80" cy="88" r="32" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="6 4" />
+                    <circle cx="80" cy="88" r="10" fill="none" stroke="#FFE4B5" stroke-width="1.2" />
+                    <line x1="20" y1="88" x2="140" y2="88" stroke="rgba(255,255,255,0.18)" stroke-width="1" />
+                    <line x1="80" y1="28" x2="80" y2="148" stroke="rgba(255,255,255,0.18)" stroke-width="1" />
+                    <line x1="112" y1="88" x2="158" y2="88" stroke="#38BDF8" stroke-width="1.2" />
+                    <rect x="158" y="62" width="76" height="52" fill="#04060A" stroke="#38BDF8" stroke-width="1.2" />
+                    <text x="196" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#38BDF8">GESTURE</text>
+                    <text x="196" y="99" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#94A3B8">TRACKER</text>
+                    <line x1="234" y1="88" x2="250" y2="88" stroke="#F59E0B" stroke-width="1.2" />
+                    <rect x="250" y="62" width="58" height="52" fill="rgba(245,158,11,0.1)" stroke="#F59E0B" stroke-width="1.2" />
+                    <text x="279" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#FFE4B5">WEB</text>
+                    <text x="279" y="99" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#F59E0B">RELEASE</text>
+                  </svg>
+                  <div class="schematic-foot"><span>INPUT: WEBCAM</span><span>REAL-TIME</span></div>
+                </div>
+              </div>
+
+              <div class="bay-foot">
+                <ul class="stack-list" aria-label="MK-05 tech stack">
+                  <li>OpenCV</li>
+                  <li>Computer Vision</li>
+                  <li>Hand Gesture Tracking</li>
+                </ul>
+                <a href="https://github.com/mcellanchezhiyan-ctrl" class="bay-link" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- BAY 06: MK-06 // Aptiforge -->
+          <article class="suit-bay" id="bay-MK-06" role="tabpanel" aria-labelledby="tab-MK-06" data-project-id="MK-06" data-bay-index="5" aria-hidden="true">
+            <div class="bay-spotlight-top" aria-hidden="true"></div>
+            <div class="bay-spotlight-bottom" aria-hidden="true"></div>
+            <div class="bay-glass-card">
+              <div class="bay-head">
+                <div class="bay-id-group">
+                  <span class="bay-mark">MK-06</span>
+                  <span class="bay-cat">CV &amp; WEB</span>
+                </div>
+                <div class="bay-status-group">
+                  <span class="bay-date">WEB BUILD</span>
+                </div>
+              </div>
+
+              <div class="bay-main-grid">
+                <div class="bay-copy">
+                  <h3 class="bay-title">MK-06 // Aptiforge</h3>
+                  <p class="bay-subtitle">Aptitude Practice Platform</p>
+                  <dl class="bay-pao">
+                    <div class="pao-item">
+                      <dt>PROBLEM</dt>
+                      <dd>Students preparing for placement aptitude rounds need a clean, structured browser-based practice space.</dd>
+                    </div>
+                    <div class="pao-item">
+                      <dt>APPROACH</dt>
+                      <dd>Designed as a LeetCode-style web platform dedicated to online aptitude question practice.</dd>
+                    </div>
+                    <div class="pao-item">
+                      <dt>OUTCOME</dt>
+                      <dd>Provides an interactive web interface where users can practice aptitude questions online.</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div class="bay-schematic" aria-hidden="true">
+                  <div class="schematic-head"><span>PRACTICE ENGINE</span><span>UNIT-06</span></div>
+                  <svg viewBox="0 0 320 176" class="schematic-svg">
+                    <rect x="16" y="22" width="288" height="132" fill="#04060A" stroke="rgba(255,255,255,0.22)" />
+                    <line x1="16" y1="48" x2="304" y2="48" stroke="rgba(255,255,255,0.14)" />
+                    <text x="28" y="39" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#FFE4B5">APTIFORGE // PROBLEM WORKSPACE</text>
+                    <rect x="28" y="62" width="264" height="22" fill="rgba(56,189,248,0.1)" stroke="#38BDF8" stroke-width="1" />
+                    <text x="40" y="77" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#38BDF8">Q-01  QUANTITATIVE DRILL</text>
+                    <text x="280" y="77" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="7" fill="#38BDF8">ACTIVE</text>
+                    <rect x="28" y="94" width="264" height="20" fill="#04060A" stroke="rgba(255,255,255,0.16)" stroke-width="0.9" />
+                    <text x="40" y="107" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#94A3B8">Q-02  LOGICAL REASONING</text>
+                    <text x="280" y="107" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#94A3B8">QUEUED</text>
+                    <rect x="28" y="122" width="264" height="20" fill="#04060A" stroke="rgba(255,255,255,0.16)" stroke-width="0.9" />
+                    <text x="40" y="135" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#94A3B8">Q-03  DATA INTERPRETATION</text>
+                    <text x="280" y="135" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#94A3B8">QUEUED</text>
+                  </svg>
+                  <div class="schematic-foot"><span>MODE: ONLINE</span><span>LEETCODE-STYLE</span></div>
+                </div>
+              </div>
+
+              <div class="bay-foot">
+                <ul class="stack-list" aria-label="MK-06 tech stack">
+                  <li>Web Development</li>
+                </ul>
+                <a href="https://github.com/mcellanchezhiyan-ctrl" class="bay-link" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SCENE 4A: THE LAB — COOL-BLUE INTERACTIVE SKILL MONITOR (#skills)
+         =================================================================== -->
+    <section id="skills" class="scene section-pad" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-meta-line">
+            <span class="section-code">03 // DESK DISPLAY</span>
+            <span class="section-rule" aria-hidden="true"></span>
+            <span class="section-tag">24 MODULES LOADED</span>
+          </div>
+          <h2 id="skills-heading" class="section-title">THE LAB</h2>
+        </div>
+
+        <div class="lab-grid">
+          <div class="lab-chips-col">
+            <div class="skill-group">
+              <div class="skill-group-head">
+                <span class="skill-group-name">PROGRAMMING</span>
+                <span class="skill-group-count">03</span>
+              </div>
+              <div class="skill-chip-row">
+                <button type="button" class="skill-chip is-selected" data-skill="Python">Python</button>
+                <button type="button" class="skill-chip" data-skill="C">C</button>
+                <button type="button" class="skill-chip" data-skill="Java">Java</button>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-group-head">
+                <span class="skill-group-name">DATA ANALYSIS</span>
+                <span class="skill-group-count">06</span>
+              </div>
+              <div class="skill-chip-row">
+                <button type="button" class="skill-chip" data-skill="Pandas">Pandas</button>
+                <button type="button" class="skill-chip" data-skill="NumPy">NumPy</button>
+                <button type="button" class="skill-chip" data-skill="Data Cleaning">Data Cleaning</button>
+                <button type="button" class="skill-chip" data-skill="Exploratory Data Analysis">Exploratory Data Analysis</button>
+                <button type="button" class="skill-chip" data-skill="Statistical Analysis">Statistical Analysis</button>
+                <button type="button" class="skill-chip" data-skill="Data Storytelling">Data Storytelling</button>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-group-head">
+                <span class="skill-group-name">VISUALIZATION / BI</span>
+                <span class="skill-group-count">05</span>
+              </div>
+              <div class="skill-chip-row">
+                <button type="button" class="skill-chip" data-skill="Tableau">Tableau</button>
+                <button type="button" class="skill-chip" data-skill="Microsoft Power BI">Microsoft Power BI</button>
+                <button type="button" class="skill-chip" data-skill="Matplotlib">Matplotlib</button>
+                <button type="button" class="skill-chip" data-skill="Google Looker Studio">Google Looker Studio</button>
+                <button type="button" class="skill-chip" data-skill="Dashboard Creation">Dashboard Creation</button>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-group-head">
+                <span class="skill-group-name">AI / COMPUTER VISION</span>
+                <span class="skill-group-count">05</span>
+              </div>
+              <div class="skill-chip-row">
+                <button type="button" class="skill-chip" data-skill="NLP">NLP</button>
+                <button type="button" class="skill-chip" data-skill="RAG">RAG</button>
+                <button type="button" class="skill-chip" data-skill="LLMs">LLMs</button>
+                <button type="button" class="skill-chip" data-skill="Vector Databases">Vector Databases</button>
+                <button type="button" class="skill-chip" data-skill="OpenCV">OpenCV</button>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-group-head">
+                <span class="skill-group-name">TOOLS</span>
+                <span class="skill-group-count">05</span>
+              </div>
+              <div class="skill-chip-row">
+                <button type="button" class="skill-chip" data-skill="Microsoft Excel">Microsoft Excel</button>
+                <button type="button" class="skill-chip" data-skill="Google Sheets">Google Sheets</button>
+                <button type="button" class="skill-chip" data-skill="GitHub">GitHub</button>
+                <button type="button" class="skill-chip" data-skill="VS Code">VS Code</button>
+                <button type="button" class="skill-chip" data-skill="Google Colab">Google Colab</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="monitor-panel diag-monitor" aria-live="polite" aria-label="Skill diagnostics monitor">
+            <div class="monitor-chrome">
+              <span class="monitor-id">LAB // BAY CROSS-REFERENCE</span>
+              <span class="monitor-live" id="diag-status">LINKED</span>
+            </div>
+
+            <div class="diag-title-block">
+              <p class="diag-cat" id="diag-category">CATEGORY // PROGRAMMING</p>
+              <h3 class="diag-skill-name" id="diag-skill-name">Python</h3>
+              <p class="diag-match-line">
+                <span>LINKED ARMOR BAYS:</span>
+                <strong id="diag-match-count">04 / 06</strong>
+              </p>
+            </div>
+
+            <div class="diag-matrix" id="diag-matrix" role="group" aria-label="Armor bay linkage matrix">
+              <button type="button" class="diag-slot" data-slot="MK-01">
+                <span class="slot-head"><span>MK-01</span><span class="slot-flag">STANDBY</span></span>
+                <span class="slot-name">NITRA</span>
+              </button>
+              <button type="button" class="diag-slot" data-slot="MK-02">
+                <span class="slot-head"><span>MK-02</span><span class="slot-flag">STANDBY</span></span>
+                <span class="slot-name">ALPHA</span>
+              </button>
+              <button type="button" class="diag-slot" data-slot="MK-03">
+                <span class="slot-head"><span>MK-03</span><span class="slot-flag">STANDBY</span></span>
+                <span class="slot-name">KnoVault</span>
+              </button>
+              <button type="button" class="diag-slot" data-slot="MK-04">
+                <span class="slot-head"><span>MK-04</span><span class="slot-flag">STANDBY</span></span>
+                <span class="slot-name">CodeTrack</span>
+              </button>
+              <button type="button" class="diag-slot" data-slot="MK-05">
+                <span class="slot-head"><span>MK-05</span><span class="slot-flag">STANDBY</span></span>
+                <span class="slot-name">Web Master</span>
+              </button>
+              <button type="button" class="diag-slot" data-slot="MK-06">
+                <span class="slot-head"><span>MK-06</span><span class="slot-flag">STANDBY</span></span>
+                <span class="slot-name">Aptiforge</span>
+              </button>
+            </div>
+
+            <div class="diag-context">
+              <div class="diag-context-label">VERIFIED DEPLOYMENT / CONTEXT</div>
+              <p class="diag-context-text" id="diag-context-text">Primary language across incident triage correlation, hybrid LLM/Ollama assistants, RAG document pipelines, and student coding analytics.</p>
+              <div class="diag-refs" id="diag-refs"></div>
+            </div>
+
+            <div class="diag-actions">
+              <button type="button" class="diag-action-btn" id="diag-jump-btn">OPEN BAY MK-01</button>
+              <span class="diag-hint">CLICK ANY ACTIVE SLOT TO SLIDE BAY</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SCENE 4B: FIELD LOGS — CLEAN UNBOXED TIMELINE & CERTIFICATIONS (#logs)
+         =================================================================== -->
+    <section id="logs" class="scene section-pad" aria-labelledby="logs-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-meta-line">
+            <span class="section-code">04 // OPERATIONS HISTORY</span>
+            <span class="section-rule" aria-hidden="true"></span>
+            <span class="section-tag">MISSION LOGS</span>
+          </div>
+          <h2 id="logs-heading" class="section-title">FIELD LOGS</h2>
+        </div>
+
+        <!-- Unboxed Hairline Timeline -->
+        <div class="timeline" role="list" aria-label="Experience timeline">
+          <div class="timeline-spine" aria-hidden="true"></div>
+
+          <article class="timeline-entry" role="listitem">
+            <div class="timeline-date">06/2026</div>
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-body">
+              <div class="timeline-head">
+                <h3 class="timeline-role">Artificial Intelligence Intern</h3>
+                <span class="timeline-org">Codec Technologies</span>
+              </div>
+              <ul class="timeline-bullets">
+                <li>Learned NLP, RAG, LLMs, and vector databases.</li>
+                <li>Built a rule-based AI chatbot for customer service to resolve user queries.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-entry" role="listitem">
+            <div class="timeline-date">01/2026</div>
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-body">
+              <div class="timeline-head">
+                <h3 class="timeline-role">Data Analyst</h3>
+                <span class="timeline-org">Deloitte Virtual Experience Program (Forage)</span>
+              </div>
+              <ul class="timeline-bullets">
+                <li>Analysed a simulated business dataset to identify patterns, inconsistencies, and data quality issues using structured data cleaning and validation.</li>
+                <li>Built an interactive Tableau dashboard to visualise key business metrics and analyse trends.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- Education Sub-block (compact unboxed record) -->
+        <div class="edu-block">
+          <div class="sub-block-header">
+            <span class="sub-block-code">EDU // ACADEMIC RECORD</span>
+            <span class="sub-block-rule" aria-hidden="true"></span>
+            <span class="sub-block-count">03 ENTRIES</span>
+          </div>
+          <div class="edu-ledger">
+            <div class="edu-row">
+              <span class="edu-date">Expected 04/2029</span>
+              <div class="edu-info">
+                <span class="edu-deg">B.Tech, Artificial Intelligence and Data Science</span>
+                <span class="edu-inst">V.S.B. College of Engineering &amp; Technology, Tamil Nadu — Statistical Analysis, Python, C and Java Programming, DSA, Data Science</span>
+              </div>
+              <span class="edu-tag">IN PROGRESS</span>
+            </div>
+            <div class="edu-row">
+              <span class="edu-date">03/2025</span>
+              <div class="edu-info">
+                <span class="edu-deg">Higher Secondary, Class XII</span>
+                <span class="edu-inst">Shri Vinayagar Matric Hr. Sec. School, Tamil Nadu</span>
+              </div>
+              <span class="edu-score">91%</span>
+            </div>
+            <div class="edu-row">
+              <span class="edu-date">04/2023</span>
+              <div class="edu-info">
+                <span class="edu-deg">Secondary, Class X</span>
+                <span class="edu-inst">Shri Vinayagar Matric Hr. Sec. School, Tamil Nadu</span>
+              </div>
+              <span class="edu-score">93%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Verified Certifications Strip -->
+        <div class="certs-block">
+          <div class="sub-block-header">
+            <span class="sub-block-code">CLEARANCE // VERIFIED CERTIFICATIONS</span>
+            <span class="sub-block-rule" aria-hidden="true"></span>
+            <span class="sub-block-count">06 ON FILE</span>
+          </div>
+
+          <div class="certs-grid">
+            <article class="cert-badge">
+              <div class="cert-head">
+                <span class="cert-code">CLR-01</span>
+                <span class="cert-year">2026</span>
+              </div>
+              <h3 class="cert-title">Data Analytics Job Simulation</h3>
+              <p class="cert-issuer">Deloitte / Forage</p>
+              <p class="cert-note">Dashboard building, data interpretation, forensic analysis in Tableau.</p>
+            </article>
+
+            <article class="cert-badge">
+              <div class="cert-head">
+                <span class="cert-code">CLR-02</span>
+                <span class="cert-year">2026</span>
+              </div>
+              <h3 class="cert-title">Basics of NumPy</h3>
+              <p class="cert-issuer">Infosys Springboard</p>
+            </article>
+
+            <article class="cert-badge">
+              <div class="cert-head">
+                <span class="cert-code">CLR-03</span>
+                <span class="cert-year">CERT</span>
+              </div>
+              <h3 class="cert-title">The Complete AI Guide</h3>
+              <p class="cert-issuer">Udemy</p>
+            </article>
+
+            <article class="cert-badge">
+              <div class="cert-head">
+                <span class="cert-code">CLR-04</span>
+                <span class="cert-year">CERT</span>
+              </div>
+              <h3 class="cert-title">Introduction to Cyber Security</h3>
+              <p class="cert-issuer">Simplilearn</p>
+            </article>
+
+            <article class="cert-badge">
+              <div class="cert-head">
+                <span class="cert-code">CLR-05</span>
+                <span class="cert-year">CERT</span>
+              </div>
+              <h3 class="cert-title">Python Foundation Certification</h3>
+              <p class="cert-issuer">Infosys Springboard</p>
+            </article>
+
+            <article class="cert-badge">
+              <div class="cert-head">
+                <span class="cert-code">CLR-06</span>
+                <span class="cert-year">CERT</span>
+              </div>
+              <h3 class="cert-title">TCS iON Career Edge — Young Professional</h3>
+              <p class="cert-issuer">TCS iON</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SCENE 4C: COMMS (#contact)
+         =================================================================== -->
+    <section id="contact" class="scene section-pad contact-scene" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-meta-line">
+            <span class="section-code">05 // DIRECT CHANNELS</span>
+            <span class="section-rule" aria-hidden="true"></span>
+            <span class="section-tag">CHANNEL: OPEN</span>
+          </div>
+          <h2 id="contact-heading" class="section-title">COMMS</h2>
+        </div>
+
+        <div class="monitor-panel comms-panel">
+          <div class="monitor-chrome">
+            <span class="monitor-id">COMMS // DISPATCH TERMINAL</span>
+            <span class="monitor-live">READY</span>
+          </div>
+
+          <div class="comms-grid">
+            <div class="comms-intro">
+              <p class="comms-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>OPEN TO INTERNSHIPS &amp; PLACEMENTS</span>
+              </p>
+              <p class="comms-copy">
+                Available for Data Analytics Internships, Applied AI roles, and campus placements. Reach out directly via email, WhatsApp, or LinkedIn.
+              </p>
+              <div class="comms-meta">
+                <div><span class="meta-key">BASE:</span> Pollachi, Tamil Nadu, India</div>
+                <div><span class="meta-key">LANG:</span> Tamil (Native), English (Professional Proficiency)</div>
+              </div>
+              <div class="comms-cta-row">
+                <a href="./Ellanchezhiyan_MC_Resume_Formal.pdf" class="btn btn-primary" download="Ellanchezhiyan_MC_Resume_Formal.pdf">DOWNLOAD RESUME</a>
+                <a href="mailto:mcellanchezhiyan@gmail.com" class="btn btn-secondary">SEND EMAIL</a>
+              </div>
+            </div>
+
+            <div class="comms-channels" role="list" aria-label="Direct contact channels">
+              <div class="channel-row" role="listitem">
+                <div class="channel-info">
+                  <span class="channel-label">EMAIL</span>
+                  <a href="mailto:mcellanchezhiyan@gmail.com" class="channel-value">mcellanchezhiyan@gmail.com</a>
+                </div>
+                <button type="button" class="channel-action-btn copy-email-btn" data-copy="mcellanchezhiyan@gmail.com">[ COPY ]</button>
+              </div>
+
+              <div class="channel-row" role="listitem">
+                <div class="channel-info">
+                  <span class="channel-label">PHONE / WHATSAPP</span>
+                  <a href="tel:+919790567416" class="channel-value">+91-9790567416</a>
+                </div>
+                <a href="https://wa.me/919790567416" class="channel-action-link" target="_blank" rel="noopener noreferrer">[ WHATSAPP ]</a>
+              </div>
+
+              <div class="channel-row" role="listitem">
+                <div class="channel-info">
+                  <span class="channel-label">LINKEDIN</span>
+                  <a href="https://www.linkedin.com/in/ellanchezhiyan-mc-b75b14381" class="channel-value" target="_blank" rel="noopener noreferrer">linkedin.com/in/ellanchezhiyan-mc-b75b14381</a>
+                </div>
+                <a href="https://www.linkedin.com/in/ellanchezhiyan-mc-b75b14381" class="channel-action-link" target="_blank" rel="noopener noreferrer">[ OPEN ]</a>
+              </div>
+
+              <div class="channel-row" role="listitem">
+                <div class="channel-info">
+                  <span class="channel-label">GITHUB</span>
+                  <a href="https://github.com/mcellanchezhiyan-ctrl" class="channel-value" target="_blank" rel="noopener noreferrer">github.com/mcellanchezhiyan-ctrl</a>
+                </div>
+                <a href="https://github.com/mcellanchezhiyan-ctrl" class="channel-action-link" target="_blank" rel="noopener noreferrer">[ OPEN ]</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="hud-footer" id="hud-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 ELLANCHEZHIYAN M C — POLLACHI, TAMIL NADU, INDIA</p>
+      <div class="footer-actions">
+        <button type="button" id="reset-power-btn" class="footer-subtle-btn">[ RESET POWER ]</button>
+        <button type="button" id="open-freelance-drawer" class="footer-hook-btn" aria-controls="freelance-drawer" aria-expanded="false">[ NEED A BUILD? ]</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Freelance Services Side-Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside id="freelance-drawer" class="freelance-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-heading" hidden>
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-code">AUX // SIDE CHANNEL</p>
+        <h2 id="drawer-heading" class="drawer-title">NEED A BUILD?</h2>
+      </div>
+      <button type="button" id="close-freelance-drawer" class="drawer-close-btn" aria-label="Close freelance services drawer">[ CLOSE ]</button>
+    </div>
+
+    <div class="drawer-body">
+      <p class="drawer-lead">
+        Available selectively for scoped freelance builds outside campus placement preparation and academic coursework.
+      </p>
+
+      <ul class="service-list" aria-label="Freelance services">
+        <li class="service-item">
+          <span class="service-idx">01</span>
+          <span class="service-name">Portfolio Making</span>
+        </li>
+        <li class="service-item">
+          <span class="service-idx">02</span>
+          <span class="service-name">LinkedIn Optimization</span>
+        </li>
+        <li class="service-item">
+          <span class="service-idx">03</span>
+          <span class="service-name">Resume Building</span>
+        </li>
+        <li class="service-item">
+          <span class="service-idx">04</span>
+          <span class="service-name">College Mini Projects</span>
+        </li>
+        <li class="service-item">
+          <span class="service-idx">05</span>
+          <span class="service-name">Final Year Projects</span>
+        </li>
+      </ul>
+
+      <div class="drawer-direct">
+        <p class="drawer-direct-label">DIRECT DISPATCH</p>
+        <a href="mailto:mcellanchezhiyan@gmail.com?subject=Project%20Build%20Inquiry" class="btn btn-primary btn-block">EMAIL: mcellanchezhiyan@gmail.com</a>
+        <a href="https://wa.me/919790567416?text=Hi%20Ellanchezhiyan%2C%20I%27d%20like%20to%20discuss%20a%20build." class="btn btn-secondary btn-block" target="_blank" rel="noopener noreferrer">WHATSAPP: +91-9790567416</a>
+        <button type="button" class="drawer-copy-btn copy-email-btn" data-copy="mcellanchezhiyan@gmail.com">[ COPY ] mcellanchezhiyan@gmail.com</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Live Screen-Reader Announcement Region -->
+  <div class="sr-only" id="a11y-status" aria-live="polite"></div>
+
+  <!-- GSAP & ScrollTrigger via CDN (graceful degradation if offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

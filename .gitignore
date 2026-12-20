@@ -1,0 +1,4 @@
+# Local browser/debug logs & OS artifacts
+debug.log
+.DS_Store
+Thumbs.db
